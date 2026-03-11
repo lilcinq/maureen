@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>20-Riddle Mind Game for Maureen</title>
+<style>
+body{
+  font-family: Arial;
+  background:#f7f7f7;
+  text-align:center;
+  padding-top:50px;
+  margin:0;
+  overflow:hidden;
+}
+.box{
+  background:white;
+  padding:30px;
+  width:500px;
+  margin:auto;
+  border-radius:12px;
+  box-shadow:0 0 12px rgba(0,0,0,0.2);
+}
+input{
+  padding:10px;
+  font-size:16px;
+  width:80%;
+}
+button{
+  padding:10px 20px;
+  font-size:16px;
+  margin-top:10px;
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="gameBox">
+<h1>🧠 20-Riddle Mind Game for Maureen</h1>
+<h3>Created by Lil Cinq ❤️</h3>
+
+<p id="intro"></p>
+
+<p id="riddle"></p>
+
+<input id="answer" placeholder="Type your answer">
+<br>
+<button onclick="check()">Submit</button>
+
+<p id="hint"></p>
+<p id="progress"></p>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+
+let mumName = "Maureen";
+document.getElementById("intro").innerHTML =
+"Hello " + mumName + ". Solve all 20 riddles to reach the final surprise!";
+
+const riddles = [
+{q:"I speak without a mouth and hear without ears. I have no body, but I come alive with wind.", a:"echo"},
+{q:"What has keys but can’t open locks?", a:"piano"},
+{q:"What comes once in a minute, twice in a moment, but never in a thousand years?", a:"m"},
+{q:"The more you take, the more you leave behind. What am I?", a:"footsteps"},
+{q:"What has hands but cannot clap?", a:"clock"},
+{q:"I’m tall when I’m young, and short when I’m old. What am I?", a:"candle"},
+{q:"What has a heart that doesn’t beat?", a:"artichoke"},
+{q:"The more of me there is, the less you see. What am I?", a:"darkness"},
+{q:"I go up but never come down. What am I?", a:"age"},
+{q:"What has a head, a tail, is brown, and has no legs?", a:"penny"},
+{q:"What gets wetter as it dries?", a:"towel"},
+{q:"I have cities, but no houses; forests, but no trees; and water, but no fish. What am I?", a:"map"},
+{q:"What has one eye but can’t see?", a:"needle"},
+{q:"I’m always hungry and will die if not fed, but whatever I touch will soon turn red. What am I?", a:"fire"},
+{q:"What has an endless supply of letters but starts empty?", a:"mailbox"},
+{q:"What can travel around the world while staying in a corner?", a:"stamp"},
+{q:"I’m light as a feather, yet the strongest person can’t hold me for long. What am I?", a:"breath"},
+{q:"What begins with T, ends with T, and has T in it?", a:"teapot"},
+{q:"What has an eye but cannot see?", a:"needle"},
+{q:"What can you catch but not throw?", a:"cold"}
+];
+
+let current = 0;
+
+function showRiddle(){
+  document.getElementById("riddle").innerText = riddles[current].q;
+  document.getElementById("answer").value = "";
+  document.getElementById("hint").innerText = "";
+  document.getElementById("progress").innerText = "Riddle " + (current+1) + " of " + riddles.length;
+  document.getElementById("answer").focus();
+}
+
+showRiddle();
+
+function check(){
+  let ans = document.getElementById("answer").value.toLowerCase().trim();
+  if(ans === riddles[current].a){
+    current++;
+    if(current === riddles.length){
+      endGame();
+    } else {
+      showRiddle();
+    }
+  } else {
+    document.getElementById("hint").innerText = "Think again " + mumName + "… you are close.";
+  }
+}
+
+window.check = check;
+
+function endGame(){
+  document.body.innerHTML = `
+  <div style="text-align:center; padding-top:50px; font-family:Arial; background:#f7f7f7; position:relative; height:100vh; overflow:hidden;">
+    <h1>🎉 Congratulations Maureen! 🎉</h1>
+    <h2>❤️ You completed Lil Cinq’s game ❤️</h2>
+    <p>Maureen, I made this game with all my love just for you. I want you to know how much I cherish every moment with you and how grateful I am for everything you’ve done for me. I love you so much Maureen — from Lil Cinq ❤️</p>
+  </div>
+  `;
+
+  for(let i=0;i<70;i++){
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.style.position = "absolute";
+    heart.style.fontSize = Math.floor(Math.random()*30+20)+"px";
+    heart.style.left = Math.floor(Math.random()*window.innerWidth)+"px";
+    heart.style.top = Math.floor(Math.random()*window.innerHeight)+"px";
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+    animateHeart(heart);
+  }
+
+  function animateHeart(el){
+    let x = parseInt(el.style.left);
+    let y = parseInt(el.style.top);
+    let speed = Math.random()*1.5+0.5;
+    function floatUp(){
+      y -= speed;
+      if(y < -50){
+        y = window.innerHeight + 50;
+        x = Math.random()*window.innerWidth;
+      }
+      el.style.top = y+"px";
+      el.style.left = x+"px";
+      requestAnimationFrame(floatUp);
+    }
+    floatUp();
+  }
+}
+});
+</script>
+
+</body>
+</html>
